@@ -5,7 +5,7 @@ In the example below, the `Action.Load` observable will complete when `onErrorRe
 ```kotlin
 actions {
     perform<Action.Load> {
-        flatMapSingle<String> { loadData() }
+        flatMapSingle<Data> { loadData() }
             .map<Change> { Change.Load.Success(it) }
             .onErrorReturn { Change.Load.Failure(it) }
     }
@@ -17,7 +17,7 @@ Knot will throw an `IllegalStateException` when the observable terminates in ord
 ```kotlin
 actions {
     perform<Action.Load> {
-        flatMapSingle<String> { 
+        flatMapSingle { 
             loadData()
                 .map<Change> { Change.Load.Success(it) }
                 .onErrorReturn { Change.Load.Failure(it) }
