@@ -1,0 +1,27 @@
+Perform-handlers declared in `actions {}` section must never terminate in order to perform actions multiple times.
+
+In the example below, the `Action.Load` observable will complete when `onErrorReturn` is executed. 
+
+```kotlin
+actions {
+    perform<Action.Load> {
+        flatMapSingle<String> { loadData() }
+            .map<Change> { Change.Load.Success(it) }
+            .onErrorReturn { Change.Load.Failure(it) }
+    }
+}
+```
+
+Knot will throw an `IllegalStateException` when the observable terminates in order to signal the implementation error. Applying `onErrorReturn` to the single inside `flatMapSingle` solves the issue. Here is the correct implementation.
+
+```kotlin
+actions {
+    perform<Action.Load> {
+        flatMapSingle<String> { 
+            loadData()
+                .map<Change> { Change.Load.Success(it) }
+                .onErrorReturn { Change.Load.Failure(it) }
+        }
+    }
+}
+```
