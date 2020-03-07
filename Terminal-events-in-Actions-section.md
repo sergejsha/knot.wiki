@@ -12,7 +12,7 @@ actions {
 }
 ```
 
-Knot will throw an `IllegalStateException` when the observable terminates in order to signal the implementation error. Applying `onErrorReturn` to the single inside `flatMapSingle` solves the issue. Here is the correct implementation.
+Knot will throw an `IllegalStateException` when the observable terminates in order to signal the implementation error. Applying `onErrorReturn` onto the single inside the `flatMapSingle` operator solves the issue. Here is the corrected implementation.
 
 ```kotlin
 actions {
